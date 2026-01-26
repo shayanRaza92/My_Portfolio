@@ -12,9 +12,9 @@ function Projects() {
                 transition={{ duration: 0.5 }}
             >
                 <h2 style={{ display: 'flex', alignItems: 'center', marginBottom: '40px' }}>
-                    <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: '24px', marginRight: '10px' }}>03.</span>
+                    <span className="text-accent" style={{ fontSize: '24px', marginRight: '10px' }}>03.</span>
                     Some Things I've Built
-                    <span style={{ height: '1px', background: 'var(--bg-secondary)', width: '300px', marginLeft: '20px', display: 'block' }}></span>
+                    <span style={{ height: '1px', background: 'var(--bg-tertiary)', flex: 1, marginLeft: '20px', display: 'block', maxWidth: '300px' }}></span>
                 </h2>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
@@ -27,7 +27,7 @@ function Projects() {
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
                             style={{
-                                background: 'var(--bg-secondary)',
+                                background: 'var(--bg-tertiary)',
                                 padding: '30px 25px',
                                 borderRadius: '4px',
                                 transition: 'var(--transition)'
@@ -37,7 +37,7 @@ function Projects() {
                                 <Folder size={40} color="var(--accent)" />
                                 <div style={{ display: 'flex', gap: '15px' }}>
                                     <a href={project.github} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}><Github size={20} /></a>
-                                    <a href={project.github} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}><ExternalLink size={20} /></a>
+                                    <a href={project.link || "#"} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}><ExternalLink size={20} /></a>
                                 </div>
                             </div>
 
@@ -45,7 +45,7 @@ function Projects() {
 
                             <div style={{ color: 'var(--text-secondary)', fontSize: '15px', marginBottom: '20px' }}>
                                 <ul style={{ listStyle: 'none' }}>
-                                    {project.points.slice(0, 2).map((point, k) => (
+                                    {(project.description ? [project.description] : project.points.slice(0, 3)).map((point, k) => (
                                         <li key={k} style={{ marginBottom: '8px' }}>{point}</li>
                                     ))}
                                 </ul>

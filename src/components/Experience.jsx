@@ -10,10 +10,10 @@ function Experience() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
             >
-                <h2 style={{ display: 'flex', alignItems: 'center' }}>
-                    <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: '24px', marginRight: '10px' }}>02.</span>
+                <h2 className="flex items-center" style={{ display: 'flex', alignItems: 'center' }}>
+                    <span className="text-accent" style={{ fontSize: '24px', marginRight: '10px' }}>02.</span>
                     Where I've Worked
-                    <span style={{ height: '1px', background: 'var(--bg-secondary)', width: '300px', marginLeft: '20px', display: 'block' }}></span>
+                    <span style={{ height: '1px', background: 'var(--bg-tertiary)', flex: 1, marginLeft: '20px', display: 'block', maxWidth: '300px' }}></span>
                 </h2>
 
                 <div style={{ marginTop: '50px' }}>
@@ -24,15 +24,15 @@ function Experience() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            style={{ marginBottom: '40px', borderLeft: '2px solid var(--bg-secondary)', paddingLeft: '20px', position: 'relative' }}
+                            style={{ marginBottom: '40px', borderLeft: '2px solid var(--bg-tertiary)', paddingLeft: '20px', position: 'relative' }}
                         >
                             <div style={{ position: 'absolute', left: '-6px', top: '0', width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent)' }}></div>
-                            <h3 style={{ marginBottom: '5px' }}>{job.role} <span style={{ color: 'var(--accent)' }}>@ {job.company}</span></h3>
+                            <h3 style={{ marginBottom: '5px' }}>{job.role} <span className="text-accent">@ {job.company}</span></h3>
                             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', marginBottom: '20px' }}>{job.period} | {job.location}</p>
                             <ul style={{ listStyle: 'none' }}>
                                 {job.points.map((point, j) => (
                                     <li key={j} style={{ marginBottom: '10px', display: 'flex' }}>
-                                        <span style={{ color: 'var(--accent)', marginRight: '10px' }}>▹</span>
+                                        <span className="text-accent" style={{ marginRight: '10px' }}>▹</span>
                                         {point}
                                     </li>
                                 ))}
@@ -42,9 +42,9 @@ function Experience() {
                 </div>
 
                 <h2 style={{ display: 'flex', alignItems: 'center', marginTop: '80px' }}>
-                    <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: '24px', marginRight: '10px' }}>02b.</span>
+                    <span className="text-accent" style={{ fontSize: '24px', marginRight: '10px' }}>02b.</span>
                     Education
-                    <span style={{ height: '1px', background: 'var(--bg-secondary)', width: '300px', marginLeft: '20px', display: 'block' }}></span>
+                    <span style={{ height: '1px', background: 'var(--bg-tertiary)', flex: 1, marginLeft: '20px', display: 'block', maxWidth: '300px' }}></span>
                 </h2>
                 <div style={{ marginTop: '30px' }}>
                     {education.map((edu, i) => (
@@ -56,7 +56,7 @@ function Experience() {
                                 <ul style={{ listStyle: 'none' }}>
                                     {edu.highlights.map((h, k) => (
                                         <li key={k} style={{ marginBottom: '5px', display: 'flex', fontSize: '14px' }}>
-                                            <span style={{ color: 'var(--accent)', marginRight: '10px' }}>▹</span>
+                                            <span className="text-accent" style={{ marginRight: '10px' }}>▹</span>
                                             {h}
                                         </li>
                                     ))}
